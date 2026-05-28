@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot name="mini_sumo">
+
+  <!-- Link dummy para evitar warning de KDL -->
+  <link name="base_footprint"/>
+
+  <joint name="base_footprint_joint" type="fixed">
+    <origin xyz="0 0 0.0155" rpy="0 0 0"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <mass value="0.15117" />
+      <inertia ixx="4.9231E-05" ixy="0" ixz="0"
+               iyy="0.00013465" iyz="0" izz="0.00013124" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="black">
+        <color rgba="0 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.1 0.1 0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="Rueda_izquieda_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0080582" />
+      <inertia ixx="1.0019E-06" ixy="0" ixz="0"
+               iyy="1.0019E-06" iyz="0" izz="1.519E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_description/meshes/Rueda_izquieda_link.STL" />
+      </geometry>
+      <material name="orange">
+        <color rgba="0.94118 0.4 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0095" length="0.019"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Rueda_izquieda_joint" type="continuous">
+    <origin xyz="0.032761 0.031664 0.007" rpy="1.5708 0.52597 1.5708" />
+    <parent link="base_link" />
+    <child link="Rueda_izquieda_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" velocity="100" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+  <link name="Rueda_derecha_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.0080582" />
+      <inertia ixx="1.0019E-06" ixy="0" ixz="0"
+               iyy="1.0019E-06" iyz="0" izz="1.519E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_description/meshes/Rueda_derecha_link.STL" />
+      </geometry>
+      <material name="orange">
+        <color rgba="0.94118 0.4 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0095" length="0.019"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Rueda_derecha_joint" type="continuous">
+    <origin xyz="-0.032201 0.031031 0.007" rpy="1.5708 0 -1.5708" />
+    <parent link="base_link" />
+    <child link="Rueda_derecha_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="100" velocity="100" />
+    <dynamics damping="0.1" friction="0.1" />
+  </joint>
+
+  <!-- Cámara -->
+  <link name="camera_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.03 0.02"/>
+      </geometry>
+      <material name="red">
+        <color rgba="1 0 0 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.01 0.03 0.02"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.001"/>
+      <inertia ixx="1e-6" ixy="0" ixz="0"
+               iyy="1e-6" iyz="0" izz="1e-6"/>
+    </inertial>
+  </link>
+
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="camera_link"/>
+  </joint>
+
+  <!-- Gazebo -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="Rueda_izquieda_link">
+    <material>Gazebo/Orange</material>
+    <mu1>10.0</mu1>
+    <mu2>10.0</mu2>
+  </gazebo>
+
+  <gazebo reference="Rueda_derecha_link">
+    <material>Gazebo/Orange</material>
+    <mu1>10.0</mu1>
+    <mu2>10.0</mu2>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <material>Gazebo/Red</material>
+    <sensor type="camera" name="camera">
+      <update_rate>30.0</update_rate>
+      <camera name="rats_cam">
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>300</far>
+        </clip>
+      </camera>
+      <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+        <alwaysOn>true</alwaysOn>
+        <updateRate>30.0</updateRate>
+        <cameraName>camera</cameraName>
+        <imageTopicName>image_raw</imageTopicName>
+        <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+        <frameName>camera_link</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">
+      <left_joint>Rueda_derecha_joint</left_joint>
+      <right_joint>Rueda_izquieda_joint</right_joint>
+      <wheel_separation>0.065</wheel_separation>
+      <wheel_diameter>0.019</wheel_diameter>
+      <max_wheel_torque>20</max_wheel_torque>
+      <max_wheel_acceleration>10.0</max_wheel_acceleration>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+    </plugin>
+  </gazebo>
+
+</robot>

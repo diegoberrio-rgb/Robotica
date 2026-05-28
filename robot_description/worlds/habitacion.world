@@ -1,0 +1,334 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="bodega">
+
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- LUZ TENUE para ambiente de bodega -->
+    <light name="luz_bodega" type="point">
+      <pose>0 0 2.5 0 0 0</pose>
+      <diffuse>0.6 0.6 0.5 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation><range>10</range><linear>0.1</linear></attenuation>
+    </light>
+
+    <!-- PAREDES BODEGA 6x5m -->
+    <model name="pared_sur">
+      <static>true</static>
+      <pose>0 -2.5 1 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6 0.15 2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6 0.15 2</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="pared_norte">
+      <static>true</static>
+      <pose>0 2.5 1 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6 0.15 2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6 0.15 2</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="pared_oeste">
+      <static>true</static>
+      <pose>-3 0 1 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.15 5 2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.15 5 2</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="pared_este">
+      <static>true</static>
+      <pose>3 0 1 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.15 5 2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.15 5 2</size></box></geometry>
+          <material><ambient>0.55 0.5 0.45 1</ambient></material></visual>
+      </link>
+    </model>
+
+  
+
+    <!-- ===== ESTANTE 1 izquierda — pasillo estrecho debajo ===== -->
+    <!-- Patas estante 1 (gap de 6cm = robot puede pasar) -->
+    <model name="est1_pata_izq">
+      <static>true</static>
+      <pose>-2.5 -1.5 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.05 0.4 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.05 0.4 0.6</size></box></geometry>
+          <material><ambient>0.3 0.25 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="est1_pata_der">
+      <static>true</static>
+      <pose>-1.8 -1.5 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.05 0.4 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.05 0.4 0.6</size></box></geometry>
+          <material><ambient>0.3 0.25 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+    <!-- Tablero estante 1 nivel bajo (a 6cm del suelo) -->
+    <model name="est1_tabla_baja">
+      <static>true</static>
+      <pose>-2.15 -1.5 0.065 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.7 0.4 0.05</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.7 0.4 0.05</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient></material></visual>
+      </link>
+    </model>
+    <!-- Tablero estante 1 nivel alto -->
+    <model name="est1_tabla_alta">
+      <static>true</static>
+      <pose>-2.15 -1.5 0.58 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.7 0.4 0.05</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.7 0.4 0.05</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient></material></visual>
+      </link>
+    </model>
+    <!-- Cajas sobre estante 1 nivel alto -->
+    <model name="caja_est1_1">
+      <static>true</static>
+      <pose>-2.3 -1.5 0.73 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.25 0.3 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.25 0.3 0.25</size></box></geometry>
+          <material><ambient>0.7 0.6 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_est1_2">
+      <static>true</static>
+      <pose>-2.0 -1.5 0.73 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 0.3 0.2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 0.3 0.2</size></box></geometry>
+          <material><ambient>0.5 0.4 0.6 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ===== ESTANTE 2 izquierda arriba ===== -->
+    <model name="est2_pata_izq">
+      <static>true</static>
+      <pose>-2.5 0.5 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.05 0.4 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.05 0.4 0.6</size></box></geometry>
+          <material><ambient>0.3 0.25 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="est2_pata_der">
+      <static>true</static>
+      <pose>-1.8 0.5 0.3 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.05 0.4 0.6</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.05 0.4 0.6</size></box></geometry>
+          <material><ambient>0.3 0.25 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="est2_tabla_baja">
+      <static>true</static>
+      <pose>-2.15 0.5 0.065 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.7 0.4 0.05</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.7 0.4 0.05</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="est2_tabla_alta">
+      <static>true</static>
+      <pose>-2.15 0.5 0.58 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.7 0.4 0.05</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.7 0.4 0.05</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_est2_1">
+      <static>true</static>
+      <pose>-2.3 0.5 0.73 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 0.35 0.28</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 0.35 0.28</size></box></geometry>
+          <material><ambient>0.8 0.5 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ===== PILAS DE CAJAS derecha — pasillo estrecho entre cajas ===== -->
+    <!-- Fila de cajas derecha fila 1 -->
+    <model name="caja_d1_a">
+      <static>true</static>
+      <pose>1.5 -2.0 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.6 0.5 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d1_b">
+      <static>true</static>
+      <pose>1.5 -2.0 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.5 0.6 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d1_c">
+      <static>true</static>
+      <pose>1.5 -2.0 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.7 0.4 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Fila de cajas derecha fila 2 — gap de 12cm entre filas (pasillo robot) -->
+    <model name="caja_d2_a">
+      <static>true</static>
+      <pose>1.5 -1.38 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.4 0.5 0.7 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d2_b">
+      <static>true</static>
+      <pose>1.5 -1.38 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.6 0.6 0.4 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Fila de cajas derecha fila 3 -->
+    <model name="caja_d3_a">
+      <static>true</static>
+      <pose>2.2 -2.0 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.7 0.6 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d3_b">
+      <static>true</static>
+      <pose>2.2 -2.0 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.5 0.4 0.6 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d3_c">
+      <static>true</static>
+      <pose>2.2 -2.0 0.625 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.8 0.5 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Fila de cajas derecha fila 4 — gap 12cm pasillo robot -->
+    <model name="caja_d4_a">
+      <static>true</static>
+      <pose>2.2 -1.38 0.125 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.6 0.7 0.4 1</ambient></material></visual>
+      </link>
+    </model>
+    <model name="caja_d4_b">
+      <static>true</static>
+      <pose>2.2 -1.38 0.375 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.4 0.4 0.25</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.4 0.4 0.25</size></box></geometry>
+          <material><ambient>0.4 0.6 0.5 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ===== CAJAS CENTRO — laberinto de pasillos ===== -->
+    <model name="bloque_c1">
+      <static>true</static>
+      <pose>0.6 1.2 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.8 0.35 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.8 0.35 0.5</size></box></geometry>
+          <material><ambient>0.55 0.45 0.35 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="bloque_c2">
+      <static>true</static>
+      <pose>-0.5 0.8 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.35 0.5 0.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.35 0.5 0.5</size></box></geometry>
+          <material><ambient>0.6 0.5 0.4 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="bloque_c3">
+      <static>true</static>
+      <pose>-0.5 -0.8 0.2 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.6 0.35 0.4</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.6 0.35 0.4</size></box></geometry>
+          <material><ambient>0.5 0.55 0.4 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- Caja caida en el suelo — obstaculo bajo -->
+    <model name="caja_caida">
+      <static>true</static>
+      <pose>-0.8 1.5 0.075 0 0 0.4</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.3 0.4 0.15</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.3 0.4 0.15</size></box></geometry>
+          <material><ambient>0.75 0.6 0.3 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ===== TUBERIAS en pared — solo robot puede pasar por debajo ===== -->
+    <model name="tuberia_1">
+      <static>true</static>
+      <pose>-3.0 -0.5 0.09 0 1.5708 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><cylinder><radius>0.04</radius><length>0.3</length></cylinder></geometry></collision>
+        <visual name="vis"><geometry><cylinder><radius>0.04</radius><length>0.3</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 0.5 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <!-- ===== COLUMNA CENTRAL ===== -->
+    <model name="columna">
+      <static>true</static>
+      <pose>2.5 2.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 0.2 1.2</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 0.2 1.2</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
